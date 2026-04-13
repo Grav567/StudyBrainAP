@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Админ панель - Главная</title>
+    <link rel="stylesheet" href="{% static 'users/css/admin_panel.css' %}">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Левая навигация -->
+        <div class="admin-sidebar">
+            <h3>Панель управления</h3>
+            <ul>
+                <li><a href="{% url 'admins' %}" class="active">Главная</a></li>
+                <li><a href="{% url 'all_teacher' %}" >Все учителя</a></li>
+                <li><a href="{% url 'all_student' %}"  > Все ученики</a></li>
+                <li><a href="{% url 'create_teacher' %}"> Добавить учителя</a></li>
+                <li><a href="{% url 'delete_teacher' %}"> Удалить учителя</a></li>
+                <li><a href="{% url 'logout' %}">Выйти</a></li>
+            </ul>
+        </div>
+
+
+        <div class="admin-content">
+
+            <div class="welcome-card">
+                <h2>Добро пожаловать, Администратор!</h2>
+                <p>
+                    Вы вошли в панель управления платформой.Как админ!
+                </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{teachersCount}}</div>
+                    <div class="stat-label"> Учителей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{studentCount}}</div>
+                    <div class="stat-label"> Учеников</div>
+                </div>
+
+            </div>
+            <h2 class="section-title"></h2>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

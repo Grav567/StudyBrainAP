@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Новости{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'news/css/style.css' %}">
+</head>
+<body>
+    <div class="nav">
+        <p>StudyBrain</p>
+        <div class="navbox">
+            <ul>
+                <li><a href="{% url 'home' %}">Домой</a></li>
+                <li><a href="{% url 'about' %}">О нас</a></li>
+                <li><a href="{% url 'news_home'%}">Новости</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <h1 class="ss">Новости от учителей</h1>
+        {% if news%}
+        <div class="news-grid">
+            {% for el in news %}
+                <div class="news-card">
+                    <h3>{{ el.title }}</h3>
+                    <p>{{ el.anons }}</p>
+                    <div class="full-text">
+                        {{ el.full_text }}
+                    </div>
+                    <a href="{% url 'news_detail' el.id %}" class="read-more-btn">Читать детальнее</a>
+                </div>
+            {% empty %}
+                <div class="empty-message">
+                    <p>Пока нет новостей</p>
+                </div>
+            {% endfor %}
+            {% else %}
+                <p>Нет записей!</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

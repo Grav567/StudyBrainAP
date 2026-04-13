@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Создание Новостей{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'news/css/create_news.css' %}">
+
+<div class="form-container">
+    <h1>Добавить новость</h1>
+
+    <form method="post" class="news-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            {{ form.title }}
+        </div>
+
+        <div class="form-group">
+            {{ form.anons }}
+        </div>
+
+        <div class="form-group">
+            {{ form.full_text }}
+        </div>
+
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <button type="submit" class="submit-btn">Добавить новость</button>
+    </form>
+</div>
+{% endblock %}

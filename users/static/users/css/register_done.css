@@ -1,0 +1,77 @@
+/* Добавь в конец файла login.css */
+
+.container {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease;
+}
+
+p {
+    color: white;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.success-actions {
+    margin: 30px 0;
+}
+
+.success-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.1em;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.success-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    background: #f8f9fa;
+}
+
+.easter-egg {
+    margin-top: 50px;
+    opacity: 0.3;
+    transition: opacity 0.3s;
+}
+
+.easter-egg:hover {
+    opacity: 1;
+}
+
+.meow-link {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 1.5em;
+    transition: all 0.3s;
+}
+
+.meow-link:hover {
+    color: white;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    font-size: 1.8em;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

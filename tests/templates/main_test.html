@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Создание теста{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'tests/css/test.css' %}">
+
+<div class="container">
+    <h1>Создать новый тест</h1>
+
+    <form method="post" action="{% url 'create_test' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Название теста:</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Создать тест</button>
+        <a href="{% url 'main_test' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

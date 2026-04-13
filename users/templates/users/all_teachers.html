@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список учителей</title>
+    <link rel="stylesheet" href="{% static 'users/css/all_teachers.css' %}">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Левая навигация (как в админке) -->
+        <div class="admin-sidebar">
+            <h3> Панель управления</h3>
+            <ul>
+                <li><a href="{% url 'admins' %}" >Главная</a></li>
+                <li><a href="{% url 'all_teacher' %}" class="active"> Все учителя</a></li>
+                <li><a href="{% url 'all_student' %}"> Все ученики</a></li>
+                <li><a href="{% url 'create_teacher' %}"> Добавить учителя</a></li>
+                 <li><a href="{% url 'delete_teacher' %}"> Удалить учителя</a></li>
+                <li><a href="{% url 'logout' %}"> Выйти</a></li>
+            </ul>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="container">
+                <h1> Список учителей</h1>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Фамилия</th>
+                            <th>Имя</th>
+                            <th>Отчество</th>
+                            <th>Логин</th>
+                            <th>Предмет</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for teacher in teachers %}
+                        <tr>
+                            <td>{{ teacher.user.last_name }}</td>
+                            <td>{{ teacher.user.first_name }}</td>
+                            <td>{{ teacher.middle_name|default:"-" }}</td>
+                            <td>{{ teacher.user.username }}</td>
+                            <td>{{ teacher.subject }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                                Пока нет ни одного учителя
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

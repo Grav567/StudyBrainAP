@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Добавить вопросы{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Тест: {{ test.title }}</h1>
+
+    <div class="questions-bar">
+        {% for q in questions %}
+            <a href="{% url 'edit_question' test.id q.id %}" class="question-cube">
+                {{ forloop.counter }}
+            </a>
+        {% empty %}
+            <div class="question-cube">1</div>
+        {% endfor %}
+    </div>
+
+    <div class="form-card">
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="question_text" class="question-input" placeholder="Вопрос" required>
+
+            <div id="answersContainer" class="answers-container">
+                <div class="answer-item">
+                    <input type="text" name="answer_0" class="answer-input" placeholder="Ответ 0" required>
+                </div>
+            </div>
+
+            <input type="number" name="correct" class="correct-input" placeholder="id правильного ответа " required>
+
+             <div class="buttons-row">
+                <button type="button" id="addAnswerBtn" class="btn-add">Добавить ответ</button>
+                <button type="button" id="minusAnswerBtn" class="btn-remove">Удалить ответ</button>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Сохранить вопрос</button>
+                <a href="{% url 'finish_test' test.id %}" class="btn-finish">закончить тест</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let count = 1;
+    document.getElementById('addAnswerBtn').onclick = function() {
+        let div = document.getElementById('answersContainer');
+        let newDiv = document.createElement('div');
+        newDiv.className = 'answer-item';
+        newDiv.innerHTML = `<input type="text" name="answer_${count}" class="answer-input" placeholder="Ответ ${count+1}" required>`;
+        div.appendChild(newDiv);
+        count++;
+    };
+    document.getElementById('minusAnswerBtn').onclick = function() {
+        if (count > 1) {
+            count--;
+            let div = document.getElementById('answersContainer');
+            let items = div.querySelectorAll('.answer-item');
+            items[items.length - 1].remove();
+        }
+    };
+</script>
+{% endblock %}

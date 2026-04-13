@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <h1>Добро пожаловать, {{ teacher.user.first_name }} {{ teacher.middle_name }}!</h1>
+    <h2>Ваш предмет: {{ teacher.subject }}</h2>
+    <div class="tests-list">
+        <a href="{% url 'delete_all_tests' %}" class="delete-all-btn" onclick="return confirm('Удалить ВСЕ тесты? Это нельзя отменить!')">Удалить все тесты</a>
+        <h2 class="h2prepod" >Мои тесты:</h2>
+        {% for test in tests %}
+            <div class="test-card">
+                <div class="test-title">{{ test.title }}</div>
+                <div class="test-actions">
+                    <a href="{% url 'add_questions' test.id %}"> Добавить вопросы</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>{{ teacher.user.first_name }} {{ teacher.middle_name }}, у вас пока нет тестов</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'student/base_student.html' %}
+
+{% block content %}
+<h1>Результат: {{ test.title }}</h1>
+
+<h2>{{ score }} / {{ total }}</h2>
+<h3>{{ percent }}%</h3>
+
+{% if percent >= 80 %}
+<p>Отлично!</p>
+{% elif percent >= 50 %}
+<p>Неплохо</p>
+{% else %}
+<p>Попробуй ещё раз</p>
+{% endif %}
+<a href="/student/tests/">К списку тестов</a>
+
+
+<h2 class="title_test">Результаты</h2>
+
+<div class="tests-container">
+    {% for test in testsEst %}
+    <div class="test-card">
+        <h3 class="test-title">{{ test.title }}</h3>
+        <p>Ваша оценка {{percent}}</p>
+        <a href="/student/tests/">К списку тестов</a>
+    </div>
+    {% empty %}
+    <p>Вы еще не прошли тесты</p>
+    {% endfor %}
+</div>
+{% endblock %}

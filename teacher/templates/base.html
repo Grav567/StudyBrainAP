@@ -1,0 +1,29 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'teacher/css/style.css' %}">
+</head>
+<body>
+    <div class="teacher-layout">
+        <div class="teacher-sidebar">
+            <h3>StudyBrain</h3>
+            <ul>
+                <li><a href="{% url 'teacherHome' %}">Главная</a></li>
+                <li><a href="{% url 'createNews' %}">Создать новость</a></li>
+                <li><a href="{% url 'edit_news' %}">Редактировать</a></li>
+                <li><a href="{% url 'main_test' %}">Создать тест</a></li>
+                <li><a href="{% url 'teacher_results' %}">Результаты учеников</a></li>
+               <li><a href="{% url 'logout' %}" onclick="return confirm('Вы уверены, что хотите выйти?')">Выйти</a></li>
+            </ul>
+        </div>
+
+        <div class="teacher-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+</body>
+</html>

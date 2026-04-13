@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Редактирование Новостей{% endblock %}
+
+{% block content %}
+ <link rel="stylesheet" href="{% static 'news/css/style.css' %}">
+
+<div class="container">
+        <h1>Новости от вас</h1>
+        {% if news%}
+        <div class="news-grid">
+            {% for el in news %}
+                <div class="news-card">
+                    <h3>{{ el.title }}</h3>
+                    <p>{{ el.anons }}</p>
+                    <div class="full-text">
+                        {{ el.full_text }}
+                    </div>
+                    <div class="news-actions">
+                        <a href="{% url 'news_update' el.id %}" class="btn-edit">Редактировать</a>
+                        <a href="{% url 'news_delete' el.id %}" class="btn-delete">Удалить</a>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-message">
+                    <p>Пока нет новостей</p>
+                </div>
+            {% endfor %}
+            {% else %}
+                <p>Нет записей!</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

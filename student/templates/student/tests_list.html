@@ -1,0 +1,17 @@
+{% extends 'student/base_student.html' %}
+
+{% block content %}
+<h2 class="title_test">Доступные тесты</h2>
+
+<div class="tests-container">
+    {% for test in tests %}
+    <div class="test-card">
+        <h3 class="test-title">{{ test.title }}</h3>
+        <p class="question-count">Вопросов: {{ test.question_set.count }}</p>
+        <a class="start-button" href="/student/take_test/{{ test.id }}/">Начать тест</a>
+    </div>
+    {% empty %}
+    <p>Вы молодец прошли все тесты!!!</p>
+    {% endfor %}
+</div>
+{% endblock %}

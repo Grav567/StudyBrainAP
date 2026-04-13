@@ -1,0 +1,29 @@
+{% extends 'student/base_student.html' %}
+
+{% block content %}
+
+<h2>Добро пожаловать: {{last_name}} {{first_name}}</h2>
+<div class="container">
+        <h1>Новости от наших учителей</h1>
+        {% if news%}
+        <div class="news-grid">
+            {% for el in news %}
+                <div class="news-card">
+                    <h3>{{ el.title }}</h3>
+                    <p>{{ el.anons }}</p>
+                    <div class="full-text">
+                        {{ el.full_text }}
+                    </div>
+                    <a href="{% url 'news_detail' el.id %}" class="read-more-btn">Читать детальнее</a>
+                </div>
+            {% empty %}
+                <div class="empty-message">
+                    <p>Пока нет новостей</p>
+                </div>
+            {% endfor %}
+            {% else %}
+                <p>Нет записей!</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

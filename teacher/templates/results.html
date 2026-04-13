@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="teacher-results-title">Результаты учеников</h2>
+
+<div class="teacher-results-container">
+    {% for result in results %}
+    <div class="teacher-result-card">
+        <h3 class="teacher-result-test-title">{{ result.test.title }}</h3>
+        <p class="teacher-result-score">Правильных ответов: {{ result.score }} из {{ result.total }}</p>
+        <p class="teacher-result-grade">Оценка: {{ result.grade }}</p>
+        <p class="teacher-result-student">Ученик: {{ result.student.first_name }} {{ result.student.last_name }}</p>
+    </div>
+    {% empty %}
+    <p class="teacher-results-empty">Ученики еще не прошли ни одного теста</p>
+    {% endfor %}
+</div>
+{% endblock %}

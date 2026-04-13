@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Редактировать вопрос{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'tests/css/edit_question.css' %}">
+
+<div class="container">
+    <h1>Тест: {{ test.title }}</h1>
+    <h2>Редактировать вопрос</h2>
+
+    <div class="edit-card">
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="question_text" class="question-input" value="{{ question.text }}" placeholder="Вопрос"   required >
+
+            {% for answer in answers %}
+                <input type="text" name="answer_{{ forloop.counter0 }}" class="answer-input" value="{{ answer.text }}" required>
+            {% endfor %}
+
+            <input type="number" name="correct" class="correct-input" value="0" required placeholder="id ответа " >
+
+            <div class="buttons-row">
+                <button type="submit" class="btn-save">Сохранить</button>
+                <a href="{% url 'add_questions' test.id %}" class="btn-cancel">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

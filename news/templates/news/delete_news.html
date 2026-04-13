@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Создание Новостей{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'news/css/create_news.css' %}">
+
+<div class="form-container">
+    <h1>Удалить эту новость</h1>
+
+    <form method="post" class="news-form">
+        {% csrf_token %}
+        <button type="submit">Удалить статью</button>
+    </form>
+</div>
+{% endblock %}

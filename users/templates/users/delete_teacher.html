@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление учителя по ID</title>
+    <link rel="stylesheet" href="{% static 'users/css/admin_panel.css' %}">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <h3> Панель управления</h3>
+            <ul>
+                <li><a href="{% url 'admins' %}"> Главная</a></li>
+                <li><a href="{% url 'all_teacher' %}">‍Все учителя</a></li>
+                <li><a href="{% url 'all_student' %}"> Все ученики</a></li>
+                <li><a href="{% url 'create_teacher' %}"> Добавить учителя</a></li>
+                <li><a href="{% url 'delete_teacher' %}"> Удалить учителя</a></li>
+                <li><a href="{% url 'logout' %}"> Выйти</a ></li>
+            </ul>
+        </div>
+        <div class="admin-content">
+            <div class="container" style="max-width: 500px;">
+                <h1>Удаление учителя по ID</h1>
+
+                <form method="post" action="{% url 'delete_teacher' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Введите ID учителя:</label>
+                        <input type="number" name="teacher_id" min="1" required>
+                    </div>
+                    <button type="submit" class="btn"
+                            onclick="return confirm('Точно удалить учителя с таким ID?')">
+                            удалить
+                    </button>
+                </form>
+
+                <div>
+                    <h3>Список ID учителей:</h3>
+                    <ul>
+                        {% for teacher in teachers %}
+                         <li>ID {{ teacher.id }} — {{ teacher.user.last_name }} {{ teacher.user.first_name }} ({{ teacher.subject }})</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

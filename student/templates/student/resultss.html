@@ -1,0 +1,19 @@
+{% extends 'student/base_student.html' %}
+
+{% block content %}
+<h2 class="title_test">Результаты</h2>
+
+<div class="tests-container">
+    {% for result in results %}
+    <div class="test-card" id="result-{{ result.id }}">
+        <h3 class="test-title">{{ result.test.title }}</h3>
+        <p>Правильных ответов: {{ result.score }} из {{ result.total }}</p>
+        <p>Оценка: {{ result.grade }}</p>
+        <button onclick="this.parentElement.style.display='none'">Скрыть</button>
+        <a href="/student/tests/">К списку тестов</a>
+    </div>
+    {% empty %}
+    <p>Вы еще не прошли ни одного теста</p>
+    {% endfor %}
+</div>
+{% endblock %}

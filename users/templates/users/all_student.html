@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список учителей</title>
+    <link rel="stylesheet" href="{% static 'users/css/all_student.css' %}">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <h3>Панель управления</h3>
+            <ul>
+                <li><a href="{% url 'admins' %}">Главная</a></li>
+                <li><a href="{% url 'all_teacher' %}" > Все учителя</a></li>
+                <li><a href="{% url 'all_student' %}" class="active"> Все ученики</a></li>
+                <li><a href="{% url 'create_teacher' %}"> Добавить учителя</a></li>
+                 <li><a href="{% url 'delete_teacher' %}"> Удалить учителя</a></li>
+                <li><a href="{% url 'logout' %}"> Выйти</a></li>
+            </ul>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="container">
+                <h1>‍Список учеников</h1>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Логин</th>
+                            <th>Имя</th>
+                            <th>Фамилия</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.username }}</td>
+                            <td>{{ student.first_name|default:"ошибка jango"}}</td>
+                            <td>{{ student.last_name|default:"ошибка jango" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                                Пока нет ни одного учителя
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

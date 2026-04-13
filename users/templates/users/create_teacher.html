@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание учителя</title>
+    <link rel="stylesheet" href="{% static 'users/css/create_teacher.css' %}">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Левая навигация -->
+        <div class="admin-sidebar">
+            <h3> Панель управления</h3>
+            <ul>
+                <li><a href="{% url 'admins' %}">Главная</a></li>
+                <li><a href="{% url 'all_teacher' %}"> Все учителя</a></li>
+                <li><a href="{% url 'all_student' %}"> Все ученики</a></li>
+                <li><a href="{% url 'create_teacher' %}" class="active"> Добавить учителя</a></li>
+                 <li><a href="{% url 'delete_teacher' %}"> Удалить учителя</a></li>
+                <li><a href="{% url 'logout' %}"> Выйти</a></li>
+            </ul>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="admin-content">
+            <div class="container">
+                <h1> Добавить нового учителя</h1>
+
+                <form method="post" action="{% url 'create_teacher' %}">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Имя:</label>
+                        <input type="text" name="first_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Фамилия:</label>
+                        <input type="text" name="last_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Отчество:</label>
+                        <input type="text" name="middle_name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Логин:</label>
+                        <input type="text" name="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Пароль:</label>
+                        <input type="password" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Предмет:</label>
+                        <input type="text" name="name_pred" required>
+                    </div>
+
+                    <button type="submit" class="btn">Создать учителя</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
